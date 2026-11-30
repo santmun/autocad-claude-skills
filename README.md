@@ -46,4 +46,6 @@ Los planos y los cálculos son un punto de partida. Medidas de norma (ASME, NOM-
 ## Requisitos (solo si las corres tú)
 Python 3 con `pip install ezdxf matplotlib shapely`. Cada skill trae su script en `scripts/generar.py` y un ejemplo en `ejemplos/`.
 
+Funciona en **Windows, Mac y Linux**: el `.dxf` abre igual en AutoCAD para Windows o Mac. En Windows, si no tienes Python, Claude Code te dice cómo instalarlo.
+
 Licencia MIT: úsalas, modifícalas y compártelas.
