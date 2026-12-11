@@ -9,14 +9,23 @@ Pensado para México: 220/127 V, 1 fase 3 hilos, criterios tipo NOM-001-SEDE. Lo
 díselo al usuario y recuerda que el diseño final lo valida un responsable (perito o UVIE).
 
 ## Requisitos
-`pip install ezdxf matplotlib`
+`pip install ezdxf matplotlib` (o corre `/autocad-skills:instalar`). Usa el comando de Python que funcione en
+la computadora del usuario: `py` o `python` en Windows, `python3` en Mac/Linux.
+
+Los archivos de esta skill están en `${CLAUDE_SKILL_DIR}`: el script en `${CLAUDE_SKILL_DIR}/scripts/generar.py`
+y el ejemplo en `${CLAUDE_SKILL_DIR}/ejemplos/casa_habitacion.json`. Guarda el JSON y el DXF en una carpeta del
+usuario (por ejemplo Documentos), no dentro de la skill.
+
+Si el usuario tiene AutoCAD abierto en Windows y están disponibles las herramientas `mcp__acad__*` (plugin
+acad-mcp), al terminar abre el DXF en AutoCAD con `open_drawing` o `import_file`, haz `zoom_view` a extensión y
+muéstrale una captura con `get_view_image`. Si no están, solo entrega el archivo.
 
 ## Pasos
 1. Pide la lista de circuitos: id, descripción, watts y voltaje (127 o 220). Si el usuario solo describe la casa,
    propón circuitos típicos (alumbrado ~100 W por luminaria, contactos 180 W cada uno, máximo ~1,500 a 1,800 W por
    circuito de 127 V, cargas grandes como minisplit o bomba en circuito propio) y dile qué supusiste.
-2. Escribe un JSON como `ejemplos/casa_habitacion.json` (factor de potencia y factor de demanda opcionales).
-3. Ejecuta: `python scripts/generar.py datos.json unifilar.dxf --png vista.png`
+2. Escribe un JSON como `${CLAUDE_SKILL_DIR}/ejemplos/casa_habitacion.json` (factor de potencia y factor de demanda opcionales).
+3. Ejecuta: `python "${CLAUDE_SKILL_DIR}/scripts/generar.py" datos.json unifilar.dxf --png vista.png`
 4. Reporta el total, las cargas por fase, el desbalanceo (debe ser menor a 5 %) y el interruptor principal.
 5. Entrega el DXF.
 

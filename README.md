@@ -32,9 +32,27 @@
 
 <sub>Las imágenes son los ejemplos incluidos en cada skill (<code>ejemplos/</code>), generados por su propio script.</sub>
 
-## Instálalas con un prompt
+## Instalación como plugin de Claude Code (recomendado)
 
-**Claude Code.** Copia este mensaje y Claude hace todo (clona el repo, copia las skills, instala las dependencias de Python y prueba un ejemplo):
+Este repositorio es un plugin de Claude Code y su propio marketplace. En Claude Code escribe:
+
+```text
+/plugin marketplace add santmun/autocad-claude-skills
+/plugin install autocad-skills@autocad-claude-skills
+```
+
+Después corre `/autocad-skills:instalar`: instala las dependencias de Python (`ezdxf`, `matplotlib`, `shapely`) y prueba
+una skill con su ejemplo. Las skills quedan disponibles como `/autocad-skills:planta-arquitectonica`,
+`/autocad-skills:cuadro-de-construccion`, etc., y Claude también las usa solo cuando le pides un plano.
+
+Para actualizar: `/plugin marketplace update autocad-claude-skills`. Para quitarlo: `/plugin uninstall autocad-skills@autocad-claude-skills`.
+
+Si además tienes el plugin [acad-mcp](https://github.com/thurdevv/acad-mcp) y AutoCAD abierto en Windows, las skills abren
+el `.dxf` directamente en tu AutoCAD y te muestran una captura.
+
+## Otras formas de instalarlas
+
+**Claude Code sin plugin (copiando las skills).** Copia este mensaje y Claude hace todo (clona el repo, copia las skills a `~/.claude/skills/`, instala las dependencias de Python y prueba un ejemplo):
 
 ```text
 Instala las skills de AutoCAD de este repositorio: https://github.com/santmun/autocad-claude-skills
@@ -74,9 +92,13 @@ Para cambiar algo, solo díselo: *"haz la recámara 50 cm más ancha"*, *"ahora 
 <img src="muestrario.png" alt="Muestrario de las 5 skills en AutoCAD">
 </details>
 
-## Qué trae cada skill
+## Qué trae el plugin
 
 ```text
+.claude-plugin/
+├── plugin.json         manifiesto del plugin (autocad-skills)
+└── marketplace.json    el repo como marketplace de un solo plugin
+commands/instalar.md    /autocad-skills:instalar: dependencias de Python y prueba
 skills/<skill>/
 ├── SKILL.md            instrucciones para Claude
 ├── scripts/generar.py  genera el .dxf (y una vista previa .png con --png)

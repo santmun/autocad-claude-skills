@@ -6,12 +6,21 @@ description: Genera en DXF (AutoCAD) una planta arquitectónica con muros achura
 # Planta arquitectónica (arquitectura)
 
 ## Requisitos
-`pip install ezdxf matplotlib shapely`
+`pip install ezdxf matplotlib shapely` (o corre `/autocad-skills:instalar`). Usa el comando de Python que funcione
+en la computadora del usuario: `py` o `python` en Windows, `python3` en Mac/Linux.
+
+Los archivos de esta skill están en `${CLAUDE_SKILL_DIR}`: el script en `${CLAUDE_SKILL_DIR}/scripts/generar.py`
+y el ejemplo en `${CLAUDE_SKILL_DIR}/ejemplos/casa_2_recamaras.json`. Guarda el JSON y el DXF en una carpeta del
+usuario (por ejemplo Documentos), no dentro de la skill.
+
+Si el usuario tiene AutoCAD abierto en Windows y están disponibles las herramientas `mcp__acad__*` (plugin
+acad-mcp), al terminar abre el DXF en AutoCAD con `open_drawing` o `import_file`, haz `zoom_view` a extensión y
+muéstrale una captura con `get_view_image`. Si no están, solo entrega el archivo.
 
 ## Pasos
 1. Entiende el programa: cuartos y medidas aproximadas, terreno, qué cuarto conecta con cuál. Si el usuario da algo
    vago ("casa de 2 recámaras en 7 x 9"), propón una distribución y dila en una frase antes de dibujar.
-2. Escribe un JSON como `ejemplos/casa_2_recamaras.json`. Todas las medidas en metros, a ejes de muro, con el
+2. Escribe un JSON como `${CLAUDE_SKILL_DIR}/ejemplos/casa_2_recamaras.json`. Todas las medidas en metros, a ejes de muro, con el
    origen en la esquina inferior izquierda:
    - `cuartos`: nombre, x, y, ancho, largo (rectángulos que se tocan; los muros se generan solos). Opcional
      `etiqueta_dx` y `etiqueta_dy` para mover el texto si choca con un mueble.
@@ -21,7 +30,7 @@ description: Genera en DXF (AutoCAD) una planta arquitectónica con muros achura
    - `muebles`: tipo (cama, sofa, comedor, wc, lavabo, regadera, cocineta, refri), x, y de la esquina inferior
      izquierda del bloque y `rot` en grados (gira alrededor de ese punto). Déjalos a 0.08 m de la cara del muro
      y fuera del abatimiento de las puertas.
-3. Ejecuta: `python scripts/generar.py datos.json planta.dxf --png vista.png`
+3. Ejecuta: `python "${CLAUDE_SKILL_DIR}/scripts/generar.py" datos.json planta.dxf --png vista.png`
 4. Mira la vista previa: revisa que las puertas abran hacia dentro del cuarto correcto y que los muebles no
    choquen. Corrige el JSON y vuelve a ejecutar si hace falta.
 5. Entrega el DXF (File > Open, luego `ZOOM` `E`) y reporta el área útil.

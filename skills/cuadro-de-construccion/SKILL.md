@@ -10,13 +10,22 @@ polígono, número de vértice, distancia de cada lado, superficie al centro, no
 construcción (EST, PV, RUMBO, DISTANCIA, V, coordenadas Y/X) con superficie en m² y ha y perímetro.
 
 ## Requisitos
-`pip install ezdxf matplotlib`
+`pip install ezdxf matplotlib` (o corre `/autocad-skills:instalar`). Usa el comando de Python que funcione en
+la computadora del usuario: `py` o `python` en Windows, `python3` en Mac/Linux.
+
+Los archivos de esta skill están en `${CLAUDE_SKILL_DIR}`: el script en `${CLAUDE_SKILL_DIR}/scripts/generar.py`
+y el ejemplo en `${CLAUDE_SKILL_DIR}/ejemplos/terreno_lote.json`. Guarda el JSON y el DXF en una carpeta del
+usuario (por ejemplo Documentos), no dentro de la skill.
+
+Si el usuario tiene AutoCAD abierto en Windows y están disponibles las herramientas `mcp__acad__*` (plugin
+acad-mcp), al terminar abre el DXF en AutoCAD con `open_drawing` o `import_file`, haz `zoom_view` a extensión y
+muéstrale una captura con `get_view_image`. Si no están, solo entrega el archivo.
 
 ## Pasos
 1. Pide al usuario las coordenadas (de una libreta, un Excel/CSV, un PDF de escritura o una foto). Si solo
    tiene rumbos y distancias, conviértelos a coordenadas partiendo de un punto (p. ej. 1000, 1000).
-2. Escribe un JSON como `ejemplos/terreno_lote.json` (título, propietario opcional, vértices en orden de recorrido).
-3. Ejecuta: `python scripts/generar.py datos.json terreno.dxf --png vista.png`
+2. Escribe un JSON como `${CLAUDE_SKILL_DIR}/ejemplos/terreno_lote.json` (título, propietario opcional, vértices en orden de recorrido).
+3. Ejecuta: `python "${CLAUDE_SKILL_DIR}/scripts/generar.py" datos.json terreno.dxf --png vista.png`
 4. Revisa la vista previa PNG. Entrega el DXF: se abre en AutoCAD con File > Open y luego `ZOOM` `E`.
 5. Reporta la superficie y el perímetro que imprime el script.
 

@@ -6,15 +6,24 @@ description: Genera en DXF (AutoCAD) el plano de fabricación de una brida (vist
 # Brida paramétrica (ingeniería mecánica)
 
 ## Requisitos
-`pip install ezdxf matplotlib`
+`pip install ezdxf matplotlib` (o corre `/autocad-skills:instalar`). Usa el comando de Python que funcione en
+la computadora del usuario: `py` o `python` en Windows, `python3` en Mac/Linux.
+
+Los archivos de esta skill están en `${CLAUDE_SKILL_DIR}`: el script en `${CLAUDE_SKILL_DIR}/scripts/generar.py`
+y el ejemplo en `${CLAUDE_SKILL_DIR}/ejemplos/brida_4in_150.json`. Guarda el JSON y el DXF en una carpeta del
+usuario (por ejemplo Documentos), no dentro de la skill.
+
+Si el usuario tiene AutoCAD abierto en Windows y están disponibles las herramientas `mcp__acad__*` (plugin
+acad-mcp), al terminar abre el DXF en AutoCAD con `open_drawing` o `import_file`, haz `zoom_view` a extensión y
+muéstrale una captura con `get_view_image`. Si no están, solo entrega el archivo.
 
 ## Pasos
 1. Pide el tamaño y la clase (por ejemplo 4" clase 150 RF) o las medidas en mm. Si da tamaño y clase, usa las
    dimensiones de ASME B16.5 y dile al usuario que las verifique contra la norma o el catálogo del fabricante.
-2. Escribe un JSON como `ejemplos/brida_4in_150.json`:
+2. Escribe un JSON como `${CLAUDE_SKILL_DIR}/ejemplos/brida_4in_150.json`:
    D_ext, D_barrenos (círculo de barrenos), n_barrenos, d_barreno, espesor, D_cara y h_cara (cara realzada),
    D_cuello, L_total y D_interior; más título, material y norma.
-3. Ejecuta: `python scripts/generar.py datos.json brida.dxf --png vista.png`
+3. Ejecuta: `python "${CLAUDE_SKILL_DIR}/scripts/generar.py" datos.json brida.dxf --png vista.png`
 4. Revisa la vista previa y entrega el DXF.
 
 ## Qué dibuja

@@ -1,0 +1,21 @@
+{
+  "name": "autocad-claude-skills",
+  "owner": {
+    "name": "Santiago",
+    "url": "https://github.com/santmun"
+  },
+  "metadata": {
+    "description": "Skills de Claude para dibujar planos de AutoCAD (.dxf) a partir de una descripción.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "autocad-skills",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "5 skills de Claude para AutoCAD: planta arquitectónica, cuadro de construcción, perfil de terreno, brida mecánica y diagrama unifilar. Describe el plano y Claude entrega un .dxf con capas, cotas, tablas y membrete.",
+      "category": "engineering",
+      "tags": ["autocad", "dxf", "cad", "planos", "arquitectura", "topografia", "ingenieria"]
+    }
+  ]
+}

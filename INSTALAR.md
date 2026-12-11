@@ -1,6 +1,10 @@
-# Instrucciones de instalación (para Claude)
+# Instrucciones de instalación manual (para Claude)
 
-Si eres Claude y el usuario te pidió instalar estas skills, haz esto. Funciona en Windows, Mac y Linux: revisa el sistema operativo y usa los comandos que le tocan.
+> La forma recomendada es instalar el repositorio como plugin de Claude Code:
+> `/plugin marketplace add santmun/autocad-claude-skills` y luego `/plugin install autocad-skills@autocad-claude-skills`,
+> seguido de `/autocad-skills:instalar`. Esta página es la alternativa manual: copiar las skills a la carpeta de skills del usuario.
+
+Si eres Claude y el usuario te pidió instalar estas skills copiándolas a mano, haz esto. Funciona en Windows, Mac y Linux: revisa el sistema operativo y usa los comandos que le tocan.
 
 1. Clona el repositorio en una carpeta temporal:
    - Mac / Linux: `git clone --depth 1 https://github.com/santmun/autocad-claude-skills /tmp/autocad-claude-skills`
