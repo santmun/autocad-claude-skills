@@ -1,0 +1,27 @@
+{
+  "name": "autocad-skills",
+  "displayName": "AutoCAD Skills",
+  "version": "1.0.0",
+  "description": "5 skills de Claude para AutoCAD: planta arquitectónica, cuadro de construcción, perfil de terreno, brida mecánica y diagrama unifilar. Describe el plano y Claude hace los cálculos y entrega un .dxf con capas, cotas, tablas y membrete.",
+  "author": {
+    "name": "Santiago",
+    "url": "https://github.com/santmun"
+  },
+  "homepage": "https://github.com/santmun/autocad-claude-skills",
+  "repository": "https://github.com/santmun/autocad-claude-skills",
+  "documentationUrl": "https://github.com/santmun/autocad-claude-skills#readme",
+  "supportUrl": "https://github.com/santmun/autocad-claude-skills/issues",
+  "license": "MIT",
+  "keywords": [
+    "autocad",
+    "dxf",
+    "cad",
+    "planos",
+    "arquitectura",
+    "topografia",
+    "ingenieria-civil",
+    "ingenieria-mecanica",
+    "ingenieria-electrica",
+    "ezdxf"
+  ]
+}
